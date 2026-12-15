@@ -241,8 +241,8 @@ FARIE = dict(
     # Quattro camere (Campanula, Salvia, Tarassacco, Centaurea) e una unità distinta
     # classificata come appartamento (Stella Alpina) nella configurazione Welora.
     # La disponibilità effettiva delle unità va verificata nel pannello Welora.
-    rooms=[("Campanula", "Camera matrimoniale con bagno e terrazza", 2), ("Salvia", "Camera matrimoniale con terrazzo", 2),
-           ("Tarassacco", "Camera matrimoniale con bagno", 2), ("Centaurea", "Camera matrimoniale con bagno", 4),
+    rooms=[("Centaurea", "Camera matrimoniale con bagno", 4), ("Tarassacco", "Camera matrimoniale con bagno", 2),
+           ("Campanula", "Camera matrimoniale con bagno e terrazza", 2), ("Salvia", "Camera matrimoniale con terrazzo", 2),
            ("Stella Alpina", "Appartamento con camera matrimoniale e divano letto singolo", 3)],
     plans=["Soggiorno", "Soggiorno con colazione"],
     cancel="Cancellazione gratuita dal portale fino a 7 giorni prima dell'arrivo, entro le 18:00.",
