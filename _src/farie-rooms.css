@@ -37,10 +37,11 @@
   transition:transform .35s ease;
 }
 #farie-camere .farie-room-photo:hover img{transform:scale(1.045)}
-#farie-camere .farie-room-photo:focus-visible{
-  outline:3px solid var(--fa-clay);
-  outline-offset:-4px;
+#farie-camere .farie-room-apartment .farie-room-info{
+  justify-content:center;
+  min-height:300px;
 }
+#farie-camere .farie-room-apartment .farie-room-info span{min-height:0}
 #farie-camere .farie-room-info{
   display:flex;
   flex:1;
