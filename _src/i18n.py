@@ -409,6 +409,14 @@ UI = {
         "Rezeption in Mediis (Socchieve, UD), Tel. +39 0433 819934, info@albergodiffusosocchieve.it. Anreise nach Karnien über die A23, aus dem Cadore, aus Pordenone und vom Flughafen Triest."),
 
     # ------------------------------------------------------------ La Farie
+    "Fotografie degli ambienti di La Farie": ("Photos of La Farie interiors", "Fotos der Innenräume von La Farie"),
+    "Uno sguardo agli ambienti": ("A look inside", "Ein Blick in die Räume"),
+    "Apri la galleria completa": ("View full photo gallery", "Gesamte Fotogalerie ansehen"),
+    "Apri la galleria di La Farie": ("Open La Farie photo gallery", "Fotogalerie von La Farie öffnen"),
+    "Fotografia degli ambienti di La Farie": ("Photo of La Farie interiors", "Foto der Innenräume von La Farie"),
+    "Queste foto mostrano gli ambienti della struttura, non una camera specifica. Le immagini delle singole unità sono consultabili nella prenotazione.": (
+        "These photos show the property interiors, not a specific room. Photos of each unit are available in the booking system.",
+        "Diese Fotos zeigen die Räume des Hauses, nicht ein bestimmtes Zimmer. Bilder der einzelnen Unterkünfte finden Sie im Buchungssystem."),
     "Prenotazione diretta · conferma via email": ("Direct booking · confirmation by email", "Direktbuchung · Bestätigung per E-Mail"),
     "La casa": ("The house", "Das Haus"),
     "Info utili": ("Useful info", "Gut zu wissen"),
