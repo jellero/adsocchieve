@@ -1,0 +1,28 @@
+/* La Farie: anteprima fotografica della struttura nella sezione unità.
+   Foto condivise della struttura: non sono associate a una camera specifica. */
+.farie-room-visual{margin:28px 0 32px}
+.farie-room-visual-top{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.farie-room-visual-top strong{font:400 clamp(22px,2.4vw,32px)/1.15 var(--serif);color:var(--fa-ink)}
+.farie-room-visual-top a{font:600 13px/1.3 var(--sans);color:var(--fa-clay);text-decoration:underline;text-underline-offset:4px}
+.farie-room-photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.farie-room-photos a{position:relative;display:block;min-width:0;border-radius:12px;overflow:hidden;background:rgba(181,96,60,.08);aspect-ratio:3/4}
+.farie-room-photos img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.farie-room-photos a:hover img{transform:scale(1.05)}
+.farie-room-photos a:focus-visible{outline:3px solid var(--fa-clay);outline-offset:3px}
+.farie-room-visual-note{margin-top:13px;font:400 13px/1.55 var(--sans);color:var(--fa-muted)}
+#farie-camere .rooms{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+#farie-camere .room{display:flex;flex-direction:column;min-width:0}
+#farie-camere .room small{margin-top:auto;padding-top:16px}
+.farie-room-action{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:18px;color:var(--fa-clay);font:700 13px/1.3 var(--sans);border-bottom:1px solid currentColor;padding-bottom:3px}
+.farie-room-action svg{width:16px;height:16px}
+.farie-room-action:hover{opacity:.75}
+@media (max-width:820px){
+ .farie-room-photos{grid-auto-flow:column;grid-auto-columns:minmax(160px,35vw);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:0 3px 11px;scrollbar-width:thin}
+ .farie-room-photos a{scroll-snap-align:start}
+}
+@media (max-width:520px){
+ .farie-room-visual{margin:24px 0 28px}
+ .farie-room-photos{grid-auto-columns:minmax(145px,58vw)}
+ #farie-camere .rooms{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.farie-room-photos img{transition:none}}
