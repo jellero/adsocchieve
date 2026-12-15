@@ -379,7 +379,7 @@ def page(key, title, desc, body, *, active="", image=None, ld=(), solid=False, n
     if key not in ONLY_IT and not noindex:
         alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{U + P(key, l)}">' for l in LANGS) + f'\n<link rel="alternate" hreflang="x-default" href="{U + P(key, "it")}">'
     home_style = '<link rel="stylesheet" href="/assets/home-farie.css?v=2">' if key == "home" else ""
-    farie_rooms_style = '<link rel="stylesheet" href="/assets/farie-rooms.css?v=1">' if key == "farie" else ""
+    farie_rooms_style = '<link rel="stylesheet" href="/assets/farie-rooms.css?v=2">' if key == "farie" else ""
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != LANG and key not in ONLY_IT)
     doc = f"""<!doctype html>
 <html lang="{LANG}">
@@ -996,12 +996,18 @@ def build_farie():
 </div>"""
     rules = "".join(f"<div><b>{k}</b><span>{v}</span></div>" for k, v in F["rules"])
     near = "".join(f"<li><b>{n}</b><span>{d}</span></li>" for n, d in F["near"])
-    # Anteprime della galleria generale: le immagini non sono attribuite alle singole camere.
-    # Per mostrare le foto specifiche di ogni unità serve una mappatura verificata da Welora.
-    room_gallery = "".join(
-        f'<a href="#farie-foto" aria-label="{t("Apri la galleria di La Farie")}">'
-        f'{pic(F["g"][idx], t("Fotografia degli ambienti di La Farie"), "(max-width:820px) 55vw, 18vw")}</a>'
-        for idx in (2, 3, 7, 10, 14)
+    # Anteprime fotografiche visibili DENTRO le schede.
+    # Sono foto degli ambienti di La Farie: non associare una foto a una camera
+    # specifica senza un mapping confermato da Welora.
+    room_photo_indexes = (2, 3, 4, 6, 7)
+    room_cards = "".join(
+        f'<article class="room farie-room-card{" farie-room-apartment" if idx == 4 else ""}">'
+        f'<a class="farie-room-photo" href="#farie-foto" aria-label="{t("Apri la galleria di La Farie")}">'
+        f'{pic(F["g"][room_photo_indexes[idx]], t("Fotografia degli ambienti di La Farie"), "(max-width:640px) 100vw, (max-width:1000px) 46vw, 30vw")}</a>'
+        f'<div class="farie-room-info"><b>{e(n)}</b><span>{e(d)}</span>'
+        f'<small>{tf("fino a {m} ospite", m=m) if m == 1 else tf("fino a {m} ospiti", m=m)}</small>'
+        f'<a class="farie-room-action" href="#prenota">{t("Verifica disponibilità")} {I("arrow")}</a></div></article>'
+        for idx, (n, d, m) in enumerate(F["rooms"])
     )
     body = f"""<section class="hero" id="la-farie">
       <div class="hero-media">{pic(F['g'][0], t("La Farie, affittacamere in una casa carnica a Lungis"), "100vw", eager=True)}</div>
@@ -1026,12 +1032,8 @@ def build_farie():
     </div></section>
     <section class="sec" id="farie-camere" style="padding-top:0"><div class="wrap">
       <span class="eyebrow rv">{t('Le camere')}</span><h2 class="rv d1" style="font-size:clamp(36px,4.6vw,64px);line-height:1;margin:16px 0 28px">{t('Quattro camere e <em>un appartamento.</em>')}</h2>
-      <div class="farie-room-visual rv" aria-label="{t('Fotografie degli ambienti di La Farie')}">
-        <div class="farie-room-visual-top"><strong>{t('Uno sguardo agli ambienti')}</strong><a href="#farie-foto">{t('Apri la galleria completa')} {I('arrow')}</a></div>
-        <div class="farie-room-photos">{room_gallery}</div>
-        <p class="farie-room-visual-note">{t('Queste foto mostrano gli ambienti della struttura, non una camera specifica. Le immagini delle singole unità sono consultabili nella prenotazione.')} <a href="#prenota">{t('Verifica disponibilità')} {I('arrow')}</a></p>
-      </div>
-      <div class="rooms rv">{"".join(f'<article class="room"><b>{e(n)}</b><span>{e(d)}</span><small>{tf("fino a {m} ospite", m=m) if m == 1 else tf("fino a {m} ospiti", m=m)}</small><a class="farie-room-action" href="#prenota">{t("Verifica disponibilità")} {I("arrow")}</a></article>' for n, d, m in F["rooms"])}</div>
+      <div class="rooms rv">{room_cards}</div>
+      <p class="farie-room-photo-note rv">{t('Queste foto mostrano gli ambienti della struttura, non una camera specifica. Le immagini delle singole unità sono consultabili nella prenotazione.')} <a href="#prenota">{t('Verifica disponibilità')} {I('arrow')}</a></p>
       <p class="rv" style="margin-top:18px;color:var(--fa-muted)">{tf('Tariffe: {plans}.', plans=low(t(" o ").join(F["plans"])))} {e(F["cancel"])}</p>
     </div></section>
     <section class="sec" id="farie-servizi" style="padding-top:0"><div class="wrap">
